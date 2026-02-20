@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Proposal - Conscious Ground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --off-white: #F5F0E8;
+    --blush: #F2C4C4;
+    --rose: #E8A0A0;
+    --dusty-pink: #D4849A;
+    --deep-rose: #B5606E;
+    --warm-brown: #6B4C4C;
+    --text-dark: #2C1F1F;
+    --text-mid: #5C4040;
+    --text-light: #9A7878;
+    --gold: #C8A882;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-left {
+    background: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-left::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: -120px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(212,132,154,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-left::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(232,160,160,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-eyebrow {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dusty-pink);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .cover-client {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(44px, 4.5vw, 68px);
+    color: var(--cream);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+
+  .cover-client em {
+    font-style: italic;
+    color: var(--blush);
+  }
+
+  .cover-sub {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-top: 24px;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
+  }
+
+  .cover-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(250,247,242,0.7);
+    line-height: 1.75;
+    max-width: 360px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+
+  .cover-divider {
+    width: 40px; height: 1px;
+    background: var(--dusty-pink);
+    margin: 40px 0;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 1s forwards;
+  }
+
+  .cover-meta {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--text-light);
+    opacity: 0;
+    animation: fadeUp 0.9s ease 1.1s forwards;
+  }
+
+  .cover-meta span { color: var(--dusty-pink); }
+
+  .cover-right {
+    background: var(--off-white);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .cover-right::before {
+    content: 'CG';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 280px;
+    font-weight: 300;
+    color: rgba(212,132,154,0.07);
+    line-height: 1;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -10px;
+  }
+
+  .cover-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 80px 70px;
+    width: 100%;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 1s forwards;
+  }
+
+  .pillar {
+    padding: 26px 30px;
+    border: 1px solid rgba(212,132,154,0.2);
+    background: rgba(250,247,242,0.7);
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .pillar:hover {
+    background: rgba(250,247,242,1);
+    border-color: var(--dusty-pink);
+    transform: translateX(6px);
+  }
+
+  .pillar-num {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dusty-pink);
+    margin-bottom: 8px;
+  }
+
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text-dark);
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    padding: 100px 80px;
+    background: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dusty-pink);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--deep-rose);
+  }
+
+  .intro-body {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text-mid);
+    font-weight: 300;
+  }
+
+  .intro-body p + p { margin-top: 20px; }
+
+  .value-box {
+    background: var(--text-dark);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .value-box::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(212,132,154,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .value-box-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dusty-pink);
+    margin-bottom: 20px;
+  }
+
+  .value-box-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.4;
+    margin-bottom: 32px;
+  }
+
+  .value-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(212,132,154,0.15);
+  }
+
+  .value-stat:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .value-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--blush);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .value-stat-desc {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: rgba(250,247,242,0.6);
+    line-height: 1.6;
+  }
+
+  /* ── BREAKDOWN TABLE ── */
+  .breakdown {
+    padding: 100px 80px;
+    background: var(--cream);
+  }
+
+  .breakdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+
+  .breakdown-header-right {
+    text-align: right;
+  }
+
+  .rate-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--deep-rose);
+    border: 1px solid var(--dusty-pink);
+    padding: 8px 16px;
+    margin-bottom: 8px;
+  }
+
+  .rate-note {
+    font-size: 12px;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    background: var(--text-dark);
+  }
+
+  thead th {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dusty-pink);
+    font-weight: 400;
+    padding: 18px 24px;
+    text-align: left;
+  }
+
+  thead th:last-child { text-align: right; }
+  thead th:nth-child(2),
+  thead th:nth-child(3) { text-align: center; }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(212,132,154,0.15);
+    transition: background 0.2s ease;
+  }
+
+  tbody tr:nth-child(even) { background: rgba(245,240,232,0.5); }
+  tbody tr:hover { background: rgba(242,196,196,0.12); }
+
+  tbody td {
+    padding: 28px 24px;
+    vertical-align: top;
+  }
+
+  .td-service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .td-service-desc {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-light);
+    font-weight: 300;
+    max-width: 320px;
+  }
+
+  .td-center {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--text-mid);
+    vertical-align: middle;
+  }
+
+  .td-value {
+    text-align: right;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--text-dark);
+    vertical-align: middle;
+  }
+
+  .totals-section {
+    margin-top: 2px;
+    border-top: none;
+  }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: rgba(245,240,232,0.5);
+    border-bottom: 1px solid rgba(212,132,154,0.15);
+  }
+
+  .total-row-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  .total-row-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--text-mid);
+  }
+
+  .total-row-value.strikethrough {
+    text-decoration: line-through;
+    color: var(--text-light);
+    font-size: 18px;
+  }
+
+  .total-final {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 24px;
+    background: var(--text-dark);
+  }
+
+  .total-final-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dusty-pink);
+  }
+
+  .total-final-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--cream);
+  }
+
+  .total-final-value em {
+    font-style: normal;
+    color: var(--blush);
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-left: 12px;
+    vertical-align: middle;
+  }
+
+  /* ── SAVINGS CALLOUT ── */
+  .savings-strip {
+    background: var(--off-white);
+    padding: 32px 80px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-top: 1px solid rgba(212,132,154,0.2);
+    border-bottom: 1px solid rgba(212,132,154,0.2);
+  }
+
+  .savings-icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    color: var(--dusty-pink);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .savings-text strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text-dark);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .savings-text span {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ── TERMS ── */
+  .terms {
+    padding: 100px 80px;
+    background: var(--text-dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .terms .section-label { color: var(--dusty-pink); }
+
+  .terms .section-title { color: var(--cream); }
+
+  .terms-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 40px;
+  }
+
+  .terms-item {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(212,132,154,0.15);
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .terms-item:first-child { padding-top: 0; }
+
+  .terms-num {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--dusty-pink);
+    flex-shrink: 0;
+    padding-top: 3px;
+  }
+
+  .terms-content-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .terms-content-desc {
+    font-size: 12px;
+    line-height: 1.8;
+    color: rgba(250,247,242,0.55);
+    font-weight: 300;
+  }
+
+  .process-steps {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .process-step {
+    padding: 24px 28px;
+    border: 1px solid rgba(212,132,154,0.15);
+    background: rgba(250,247,242,0.04);
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .process-step:hover {
+    background: rgba(250,247,242,0.08);
+    border-color: rgba(212,132,154,0.35);
+  }
+
+  .process-step-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dusty-pink);
+    margin-bottom: 8px;
+  }
+
+  .process-step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .process-step-desc {
+    font-size: 12px;
+    color: rgba(250,247,242,0.5);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── CTA ── */
+  .cta {
+    padding: 120px 80px;
+    background: var(--off-white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,132,154,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta .section-label { text-align: center; }
+
+  .cta .section-title { margin: 0 auto 16px; max-width: 600px; }
+
+  .cta-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 56px;
+  }
+
+  .cta-links {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--text-dark);
+    color: var(--cream);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+
+  .btn-primary:hover { background: var(--warm-brown); }
+
+  .btn-secondary {
+    display: inline-block;
+    border: 1px solid var(--dusty-pink);
+    color: var(--deep-rose);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+
+  .btn-secondary:hover {
+    background: var(--dusty-pink);
+    color: white;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--text-dark);
+    padding: 40px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--cream);
+  }
+
+  .footer-name em { font-style: italic; color: var(--blush); }
+
+  .footer-meta {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    text-align: right;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── PRINT ── */
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .cover {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .cover-left {
+      padding: 60px 32px;
+    }
+
+    .cover-right {
+      display: none;
+    }
+
+    .intro {
+      grid-template-columns: 1fr;
+      padding: 60px 32px;
+      gap: 40px;
+    }
+
+    .breakdown {
+      padding: 60px 32px;
+    }
+
+    .breakdown-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .breakdown-header-right {
+      text-align: left;
+    }
+
+    table { font-size: 13px; }
+
+    thead th,
+    tbody td {
+      padding: 14px 12px;
+    }
+
+    thead th:nth-child(2),
+    thead th:nth-child(3) { display: none; }
+
+    tbody td:nth-child(2),
+    tbody td:nth-child(3) { display: none; }
+
+    .td-service-desc { max-width: 100%; }
+
+    .total-row,
+    .total-final {
+      padding: 16px 12px;
+    }
+
+    .savings-strip {
+      padding: 28px 32px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .terms {
+      grid-template-columns: 1fr;
+      padding: 60px 32px;
+      gap: 48px;
+    }
+
+    .cta {
+      padding: 80px 32px;
+    }
+
+    .cta-links {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      width: 100%;
+      text-align: center;
+    }
+
+    .footer {
+      padding: 32px;
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .footer-meta { text-align: center; }
+
+    .section-title {
+      font-size: clamp(28px, 7vw, 40px);
+    }
+
+    .cover-client {
+      font-size: clamp(36px, 10vw, 56px);
+    }
+
+    .value-box {
+      padding: 36px 28px;
+    }
+  }
+
+  @media print {
+    .cover { min-height: auto; page-break-after: always; }
+    * { animation: none !important; opacity: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<section class="cover">
+  <div class="cover-left">
+    <div class="cover-eyebrow">Brand Identity Proposal</div>
+    <div class="cover-client">Conscious<br><em>Ground.</em></div>
+    <div class="cover-sub">Logo · Identity · Typography · Tagline</div>
+    <div class="cover-desc">A classy, sleek brand identity rooted in wellness - designed to reflect the intentionality of your space from the very first impression.</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      Prepared by <span>Farielle Israel</span> &nbsp;·&nbsp; February 2026
+    </div>
+  </div>
+  <div class="cover-right">
+    <div class="cover-pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-title">Logo Design & Variations</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-title">Tagline Development</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-title">Colour Palette</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <div class="pillar-title">Typography System</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INTRO ══ -->
+<section class="intro">
+  <div class="intro-text">
+    <div class="section-label">The Vision</div>
+    <h2 class="section-title">Where intention<br>meets <em>identity.</em></h2>
+    <div class="intro-body">
+      <p>A wellness centre isn't just a space - it's a feeling. The moment someone encounters your brand, before they walk through the door, they should already sense what Conscious Ground stands for: grounded, deliberate, and quietly luxurious.</p>
+      <p>This proposal covers everything needed to establish that first impression with precision and confidence - a logo system, a considered colour world anchored in deep forest green, typography that carries both elegance and clarity, and a tagline that captures your ethos in a single line.</p>
+      <p>You're receiving boutique-quality strategic work at accessible pricing - the same level of thinking applied to luxury hospitality, premium lifestyle, and consumer brands.</p>
+    </div>
+  </div>
+  <div class="value-box">
+    <div class="value-box-label">Why This Investment Makes Sense</div>
+    <div class="value-box-title">"Your brand is the first thing clients experience - before the space, before the treatment."</div>
+    <div class="value-stat">
+      <div class="value-stat-num">$83</div>
+      <div class="value-stat-desc">Standard hourly rate - reflecting luxury brand, hospitality & multi-market experience</div>
+    </div>
+    <div class="value-stat">
+      <div class="value-stat-num">60–80%</div>
+      <div class="value-stat-desc">Savings versus what a boutique agency would charge for equivalent deliverables</div>
+    </div>
+    <div class="value-stat">
+      <div class="value-stat-num">$900</div>
+      <div class="value-stat-desc">Your total fixed investment - fully scoped, no surprises</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BREAKDOWN ══ -->
+<section class="breakdown">
+  <div class="breakdown-header">
+    <div>
+      <div class="section-label">Investment Breakdown</div>
+      <h2 class="section-title">What you're<br><em>getting.</em></h2>
+    </div>
+    <div class="breakdown-header-right">
+      <div class="rate-badge">Standard Rate: $83 / hr</div>
+      <div class="rate-note">Fixed package price applied - full transparency below</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:50%">Deliverable</th>
+        <th style="width:15%">Est. Hours</th>
+        <th style="width:15%">Rate</th>
+        <th style="width:20%">Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="td-service-name">Logo Design</div>
+          <div class="td-service-desc">Primary logo + 1 variation suited for digital and print. Delivered in all formats - PNG, PDF.</div>
+        </td>
+        <td class="td-center">5 hrs</td>
+        <td class="td-center">$83/hr</td>
+        <td class="td-value">$415</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="td-service-name">Tagline Development</div>
+          <div class="td-service-desc">Creative direction and final tagline wording that captures the essence of Conscious Ground - refined through your feedback.</div>
+        </td>
+        <td class="td-center">2 hrs</td>
+        <td class="td-center">$83/hr</td>
+        <td class="td-value">$166</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="td-service-name">Colour Palette</div>
+          <div class="td-service-desc">Primary and secondary palette anchored in deep forest green, with full technical codes for consistent use across all touchpoints.</div>
+        </td>
+        <td class="td-center">2 hrs</td>
+        <td class="td-center">$83/hr</td>
+        <td class="td-value">$166</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="td-service-name">Typography System</div>
+          <div class="td-service-desc">2 curated font pairings - selected for luxury, legibility, and brand alignment - with usage guidelines for social media and print.</div>
+        </td>
+        <td class="td-center">2 hrs</td>
+        <td class="td-center">$83/hr</td>
+        <td class="td-value">$166</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="td-service-name">Revisions</div>
+          <div class="td-service-desc">2 rounds of refinements across all deliverables, ensuring the final identity is exactly right before handover.</div>
+        </td>
+        <td class="td-center">4 hrs</td>
+        <td class="td-center">$83/hr</td>
+        <td class="td-value">$332</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="totals-section">
+    <div class="total-row">
+      <div class="total-row-label">Total Hours</div>
+      <div class="total-row-value">15 hrs</div>
+    </div>
+    <div class="total-row">
+      <div class="total-row-label">Total Value at Standard Rate</div>
+      <div class="total-row-value strikethrough">$1,245</div>
+    </div>
+    <div class="total-row">
+      <div class="total-row-label">Effective Discounted Rate</div>
+      <div class="total-row-value">$60 / hr</div>
+    </div>
+    <div class="total-final">
+      <div class="total-final-label">Your Investment</div>
+      <div class="total-final-value">$900 <em>fixed price</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SAVINGS STRIP ══ -->
+<div class="savings-strip">
+  <div class="savings-icon">✦</div>
+  <div class="savings-text">
+    <strong>You save $345 on this package</strong>
+    <span>Boutique agencies charge $3,000–$8,000 for equivalent brand identity work.</span>
+  </div>
+</div>
+
+<!-- ══ TERMS & PROCESS ══ -->
+<section class="terms">
+  <div>
+    <div class="section-label">Payment Terms</div>
+    <h2 class="section-title">Simple,<br><em>transparent.</em></h2>
+    <div class="terms-list">
+      <div class="terms-item">
+        <div class="terms-num">50%</div>
+        <div>
+          <div class="terms-content-title">Deposit to Begin</div>
+          <div class="terms-content-desc">$450 due upon agreement to start work. This secures your project slot and kicks off the creative process.</div>
+        </div>
+      </div>
+      <div class="terms-item">
+        <div class="terms-num">50%</div>
+        <div>
+          <div class="terms-content-title">Balance on Delivery</div>
+          <div class="terms-content-desc">$450 due upon final delivery of all brand assets. Payment via bank transfer.</div>
+        </div>
+      </div>
+      <div class="terms-item">
+        <div class="terms-num">+25%</div>
+        <div>
+          <div class="terms-content-title">Rush Delivery Available</div>
+          <div class="terms-content-desc">If you have a tight opening timeline, expedited delivery can be arranged at an additional 25% on the package fee.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-label">How We Work</div>
+    <h2 class="section-title">My <em>process.</em></h2>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-step-label">Step 01</div>
+        <div class="process-step-title">Brief & Materials</div>
+        <div class="process-step-desc">Share your brand key and any previous work - we'll assess what to build on or start fresh.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-label">Step 02</div>
+        <div class="process-step-title">Deposit & Kickoff</div>
+        <div class="process-step-desc">50% deposit confirms the project. Work begins within 48 hours of receipt.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-label">Step 03</div>
+        <div class="process-step-title">Creative Development</div>
+        <div class="process-step-desc">First concepts presented for your review, followed by up to 2 rounds of refinement.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-label">Step 04</div>
+        <div class="process-step-title">Final Delivery</div>
+        <div class="process-step-desc">All assets delivered in full, organised and ready to use across every touchpoint.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta">
+  <div class="section-label">Ready to Begin</div>
+  <h2 class="section-title">Let's build something<br><em>extraordinary.</em></h2>
+  <p class="cta-sub">A brand that captures attention, earns trust, and sets Conscious Ground apart from day one.</p>
+  <div class="cta-links">
+    <a href="mailto:israelfarielle@gmail.com" class="btn-primary">Accept Proposal</a>
+    <a href="mailto:israelfarielle@gmail.com" class="btn-secondary">Ask a Question</a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-name">Farielle <em>Israel</em></div>
+  <div class="footer-meta">
+    Marketing & Brand Strategy<br>
+    Proposal valid for 30 days · February 2026
+  </div>
+</footer>
+
+</body>
+</html>
